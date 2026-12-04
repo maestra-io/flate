@@ -8,7 +8,9 @@ Real GitHub fork of [home-operations/flate](https://github.com/home-operations/f
 Update from upstream:
 ```sh
 git fetch upstream && git checkout main && git merge --ff-only upstream/main && git push origin main
-git checkout maestra/main && git merge main && git push origin maestra/main
+git checkout maestra/main && git merge --no-ff --no-commit main
+grep -v '^#' .github/fork-dropped-files | xargs git rm -r -q -f --ignore-unmatch --   # re-delete; resolve other conflicts by hand
+git commit --no-edit && git push origin maestra/main
 ```
 
 Merge, not rebase: `maestra/main` is the default branch with open PRs on it; a rebase would force-push it and invalidate every branch cut from it.
